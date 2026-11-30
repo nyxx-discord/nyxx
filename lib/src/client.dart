@@ -277,8 +277,8 @@ class NyxxRest extends Nyxx with ManagerMixin {
   Future<void> leaveThread(Snowflake id) => channels.leaveThread(id);
 
   /// List the guilds the current user is a member of.
-  Future<List<UserGuild>> listGuilds({Snowflake? before, Snowflake? after, int? limit}) =>
-      users.listCurrentUserGuilds(before: before, after: after, limit: limit);
+  Future<List<UserGuild>> listGuilds({Snowflake? before, Snowflake? after, int? limit, int? shard}) =>
+      users.listCurrentUserGuilds(before: before, after: after, limit: limit, shard: shard);
 
   @override
   Future<void> _doClose() => httpHandler.close();
@@ -316,8 +316,8 @@ class NyxxOAuth2 extends Nyxx with ManagerMixin implements NyxxRest {
   Future<void> leaveThread(Snowflake id) => channels.leaveThread(id);
 
   @override
-  Future<List<UserGuild>> listGuilds({Snowflake? before, Snowflake? after, int? limit}) =>
-      users.listCurrentUserGuilds(before: before, after: after, limit: limit);
+  Future<List<UserGuild>> listGuilds({Snowflake? before, Snowflake? after, int? limit, int? shard}) =>
+      users.listCurrentUserGuilds(before: before, after: after, limit: limit, shard: shard);
 
   @override
   Future<void> _doClose() => httpHandler.close();
@@ -362,8 +362,8 @@ class NyxxGateway extends Nyxx with ManagerMixin, EventMixin implements NyxxRest
   Future<void> leaveThread(Snowflake id) => channels.leaveThread(id);
 
   @override
-  Future<List<UserGuild>> listGuilds({Snowflake? before, Snowflake? after, int? limit}) =>
-      users.listCurrentUserGuilds(before: before, after: after, limit: limit);
+  Future<List<UserGuild>> listGuilds({Snowflake? before, Snowflake? after, int? limit, int? shard}) =>
+      users.listCurrentUserGuilds(before: before, after: after, limit: limit, shard: shard);
 
   /// Update the client's voice state in the guild with the ID [guildId].
   void updateVoiceState(Snowflake guildId, GatewayVoiceStateBuilder builder) => gateway.updateVoiceState(guildId, builder);
