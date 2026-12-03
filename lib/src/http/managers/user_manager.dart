@@ -157,7 +157,13 @@ class UserManager extends ReadOnlyManager<User> {
   }
 
   /// List the guilds the current user is a member of.
-  Future<List<UserGuild>> listCurrentUserGuilds({Snowflake? after, Snowflake? before, int? limit, bool? withCounts}) async {
+  ///
+  /// If [shard] is set, only guilds in this shard are returned (`0` to `max_concurrency - 1`). It is required when using large bot
+  /// sharding, otherwise Discord responds with a 400 error.
+  ///
+  /// External references:
+  /// * Discord API Reference: https://discord.com/developers/docs/resources/user#get-current-user-guilds
+  Future<List<UserGuild>> listCurrentUserGuilds({Snowflake? after, Snowflake? before, int? limit, bool? withCounts, int? shard}) async {
     final route = HttpRoute()
       ..users(id: '@me')
       ..guilds();
@@ -166,6 +172,7 @@ class UserManager extends ReadOnlyManager<User> {
       if (after != null) 'after': after.toString(),
       if (limit != null) 'limit': limit.toString(),
       if (withCounts != null) 'with_counts': withCounts.toString(),
+      if (shard != null) 'shard': shard.toString(),
     });
 
     final response = await client.httpHandler.executeSafe(request);
