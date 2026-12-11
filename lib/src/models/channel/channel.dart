@@ -125,6 +125,11 @@ class ChannelFlags extends Flags<ChannelFlags> {
   /// The media channel hides embedded media download options.
   static const hideMediaDownloadOptions = Flag<ChannelFlags>.fromOffset(15);
 
+  /// This channel’s metadata has been obfuscated because the current user cannot view it.
+  /// Only ever set on channels received over the [Gateway](https://docs.discord.com/developers/events/gateway);
+  /// the HTTP API never sets this flag. See [Obfuscated Channels](https://docs.discord.com/developers/resources/channel#channel-object-obfuscated-channels).
+  static const obfuscated = Flag<ChannelFlags>.fromOffset(17);
+
   /// Whether this channel has the [pinned] flag set.
   bool get isPinned => has(pinned);
 
@@ -133,6 +138,9 @@ class ChannelFlags extends Flags<ChannelFlags> {
 
   /// Whether this channel has the [hideMediaDownloadOptions] flag set.
   bool get hidesMediaDownloadOptions => has(hideMediaDownloadOptions);
+
+  /// Whether this channel has the [obfuscated] flag set.
+  bool get isObfuscated => has(obfuscated);
 
   /// Create a new [ChannelFlags].
   const ChannelFlags(super.value);
