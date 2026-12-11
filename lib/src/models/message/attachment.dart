@@ -90,7 +90,15 @@ class Attachment with ToStringHelper implements CdnAsset {
   String get hash => fileName;
 
   @override
-  HttpRoute get base => HttpRoute()..parts.addAll(proxiedUrl.pathSegments.take(proxiedUrl.pathSegments.length - 1).map((part) => HttpRoutePart(part)));
+  HttpRoute get base {
+    final res = HttpRoute();
+
+    for (final part in proxiedUrl.pathSegments.take(proxiedUrl.pathSegments.length - 1)) {
+      res.add(HttpRoutePart(part));
+    }
+
+    return res;
+  }
 
   @override
   CdnFormat get defaultFormat => throw UnsupportedError('Cannot get attachment format');
