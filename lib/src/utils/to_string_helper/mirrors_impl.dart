@@ -1,6 +1,8 @@
+// ignore: deprecated_member_use
 import 'dart:mirrors';
 
 import 'package:nyxx/src/http/managers/manager.dart';
+import 'package:nyxx/src/utils/flags.dart';
 import 'package:runtime_type/mirrors.dart';
 import 'package:runtime_type/runtime_type.dart';
 
@@ -22,6 +24,25 @@ final _stringifyStack = <Object?>[];
 /// An internal function used when dart:mirrors is available to stringify the instance reflected by
 /// [mirror].
 String stringifyInstance(InstanceMirror mirror) {
+  const blockedGetters = [#manager, #hashCode, #runtimeType];
+
+  if (mirror.reflectee is Flags) {
+    const flagsBlockedGetters = [...blockedGetters, #first, #isEmpty, #iterator, #last, #length, #single, #value];
+
+    final getters =
+        mirror.type.instanceMembers.values.where((member) => member.isGetter && !member.isPrivate && !flagsBlockedGetters.contains(member.simpleName));
+
+    if (getters.every((g) => g.returnType.toRuntimeType().isSubtypeOf(boolType))) {
+      final res = getters.where((g) => mirror.getField(g.simpleName).reflectee as bool).map((g) => g.simpleName.toString()).join(' | ');
+
+      if (res.isEmpty) {
+        return '<No flags set>';
+      }
+
+      return res;
+    }
+  }
+
   final existingIndex = _stringifyStack.indexOf(mirror.reflectee);
   if (existingIndex >= 0) {
     return '<Recursive #$existingIndex>';
@@ -33,7 +54,6 @@ String stringifyInstance(InstanceMirror mirror) {
   final buffer = StringBuffer('$type(\n');
 
   final getters = mirror.type.instanceMembers.values.where((member) => member.isGetter);
-  const blockedGetters = [#manager, #hashCode, #runtimeType];
 
   final outputtedGetters = List.of(
     getters.where(
